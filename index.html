@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>Club GLB Viewer</title>
+<style>
+html,body{margin:0;height:100%;background:#18191e;color:#e8e8ec;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
+#bar{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
+button{background:#26272e;color:#e8e8ec;border:1px solid #4a4b55;border-radius:4px;padding:8px 14px;font-size:14px;cursor:pointer}
+button.on{background:#ffda00;color:#111;border-color:#ffda00}
+#info{position:fixed;left:12px;bottom:12px;font-size:13px;line-height:1.6;background:rgba(24,25,30,.8);padding:8px 12px;border-radius:4px;white-space:pre}
+#hint{position:fixed;right:12px;bottom:12px;font-size:12px;color:#9a9ba5}
+canvas{display:block}
+</style>
+<script type="importmap">{ "imports": { "three": "./three/three.module.js", "three/addons/": "./three/addons/" } }</script>
+</head><body>
+<div id="bar"><span id="clubs"></span><span style="width:16px"></span><span id="views"></span><span style="width:16px"></span><button id="grid" class="on">바닥 격자</button><button id="axes">축 표시</button></div>
+<div id="info"></div><div id="hint">드래그: 회전 · 휠: 확대 · 오른쪽 드래그: 이동</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const TYPES = ['driver','wood','hybrid','iron','wedge','putter'];
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor('#18191e'); document.body.appendChild(r.domElement);
+const s = new THREE.Scene();
+// 앱 3D 화면과 같은 조명
+s.add(new THREE.HemisphereLight(0xffffff, 0x222227, 1.1));
+for (const [i,x,y,z] of [[2.2,-0.9,1.8,1.1],[0.9,1.2,0.6,-1.4],[0.6,0.8,0.5,1.6]]) { const l = new THREE.DirectionalLight(0xffffff, i); l.position.set(x, y, z); s.add(l); }
+const grid = new THREE.GridHelper(2, 20, 0x3a3b44, 0x2a2b33); s.add(grid);
+const axes = new THREE.AxesHelper(0.15); axes.visible = false; s.add(axes);
+const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
+const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.495;
+const VIEWS = { '페이스': [[0, 0.06, 0.45], [0, 0.03, 0]], '위': [[0, 0.5, 0.001], [0, 0, -0.02]], '뒤': [[0, 0.1, -0.5], [0, 0.03, 0]], '토 쪽': [[-0.5, 0.08, 0], [0, 0.03, 0]], '전체': [[0.3, 0.5, 1.9], [0.3, 0.5, 0]] };
+let current = null, info = {};
+const setView = (name) => { const [p, t] = VIEWS[name]; cam.position.set(...p); ctl.target.set(...t); ctl.update(); for (const b of document.querySelectorAll('#views button')) b.classList.toggle('on', b.textContent === name); };
+async function show(type) {
+  for (const b of document.querySelectorAll('#clubs button')) b.classList.toggle('on', b.dataset.t === type);
+  const res = await fetch(`glb/${type}.glb`); const buf = await res.arrayBuffer();
+  const g = await new GLTFLoader().parseAsync(buf, '');
+  if (current) s.remove(current); current = g.scene; s.add(current);
+  let tris = 0, meshes = 0; current.traverse(o => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
+  const e = current.children[0]?.userData ?? {}; const box = new THREE.Box3().setFromObject(current); const size = box.getSize(new THREE.Vector3());
+  document.getElementById('info').textContent = `${type}.glb  ·  ${(buf.byteLength / 1024).toFixed(0)} KB  ·  메시 ${meshes}  ·  삼각형 ${Math.round(tris).toLocaleString()}\n손 방향 ${e.hand ?? '-'}  ·  로프트 ${e.loft_deg ?? '-'}°  ·  라이 ${e.lie_deg ?? '-'}°  ·  길이 ${e.length_m ?? '-'} m\n크기 ${size.x.toFixed(3)} × ${size.y.toFixed(3)} × ${size.z.toFixed(3)} m  ·  ${e.axes ?? ''}`;
+}
+const clubs = document.getElementById('clubs'); for (const t of TYPES) { const b = document.createElement('button'); b.textContent = t; b.dataset.t = t; b.onclick = () => show(t); clubs.appendChild(b); }
+const views = document.getElementById('views'); for (const v of Object.keys(VIEWS)) { const b = document.createElement('button'); b.textContent = v; b.onclick = () => setView(v); views.appendChild(b); }
+document.getElementById('grid').onclick = (ev) => { grid.visible = !grid.visible; ev.target.classList.toggle('on', grid.visible); };
+document.getElementById('axes').onclick = (ev) => { axes.visible = !axes.visible; ev.target.classList.toggle('on', axes.visible); };
+const fit = () => { r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', fit); fit();
+setView('페이스'); await show(new URLSearchParams(location.search).get('club') || 'driver');
+r.setAnimationLoop(() => { ctl.update(); r.render(s, cam); });
+</script></body></html>
