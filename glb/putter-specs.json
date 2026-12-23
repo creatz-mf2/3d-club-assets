@@ -17,9 +17,9 @@
   "length_measurement": "Scaled to the project putter length, measured along the shaft from the sole plane to the tip of the grip.",
   "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
   "face_center_m": [
-    -0.00052581,
-    0.01280808,
-    0.01425361
+    -0.00050019,
+    0.01277287,
+    0.01820791
   ],
   "face_normal": [
     -0.0,
@@ -32,14 +32,14 @@
     -0.00646239
   ],
   "dimensions_m": [
-    0.3746,
+    0.37463,
     0.8101,
-    0.03814
+    0.04601
   ],
   "triangles": 2500,
   "head_width_m": 0.114,
   "mesh_count": 2,
-  "file_bytes": 53568,
+  "file_bytes": 53276,
   "textures": [
     {
       "type": "base_color",

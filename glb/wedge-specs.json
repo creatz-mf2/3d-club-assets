@@ -17,9 +17,9 @@
   "length_measurement": "Scaled to the project wedge length, measured along the shaft from the sole plane to the tip of the grip.",
   "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
   "face_center_m": [
-    -0.01470047,
-    0.01708426,
-    0.00444939
+    -0.0151202,
+    0.016714,
+    0.00414075
   ],
   "face_normal": [
     -0.0,
@@ -32,14 +32,14 @@
     -0.00964905
   ],
   "dimensions_m": [
-    0.4752,
-    0.81163,
-    0.04266
+    0.47413,
+    0.81159,
+    0.04174
   ],
-  "triangles": 2599,
+  "triangles": 2502,
   "head_width_m": 0.093,
   "mesh_count": 2,
-  "file_bytes": 62960,
+  "file_bytes": 59360,
   "textures": [
     {
       "type": "base_color",

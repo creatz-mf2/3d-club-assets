@@ -17,9 +17,9 @@
   "length_measurement": "Scaled to the project driver length, measured along the shaft from the sole plane to the tip of the grip.",
   "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
   "face_center_m": [
-    0.00155528,
-    0.03204862,
-    0.04365623
+    0.00358002,
+    0.033131,
+    0.04517753
   ],
   "face_normal": [
     0.0,
@@ -32,14 +32,14 @@
     0.00701483
   ],
   "dimensions_m": [
-    0.67893,
-    0.98107,
-    0.10141
+    0.68202,
+    0.98123,
+    0.10456
   ],
-  "triangles": 2450,
+  "triangles": 2482,
   "head_width_m": 0.12,
   "mesh_count": 2,
-  "file_bytes": 58760,
+  "file_bytes": 58676,
   "textures": [
     {
       "type": "base_color",

@@ -17,9 +17,9 @@
   "length_measurement": "Scaled to the project iron length, measured along the shaft from the sole plane to the tip of the grip.",
   "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
   "face_center_m": [
-    -0.01241812,
-    0.01844517,
-    0.00324465
+    -0.01315354,
+    0.01802348,
+    0.00311532
   ],
   "face_normal": [
     0.0,
@@ -32,14 +32,14 @@
     -0.00250715
   ],
   "dimensions_m": [
-    0.52771,
-    0.82452,
-    0.02321
+    0.52757,
+    0.82451,
+    0.02312
   ],
-  "triangles": 2600,
+  "triangles": 2563,
   "head_width_m": 0.095,
   "mesh_count": 2,
-  "file_bytes": 64776,
+  "file_bytes": 62684,
   "textures": [
     {
       "type": "base_color",
