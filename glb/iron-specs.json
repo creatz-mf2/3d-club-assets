@@ -1,0 +1,60 @@
+{
+  "club": "iron",
+  "model": "iron.glb",
+  "reference": "iron-reference.png",
+  "hand": "right",
+  "units": "meter",
+  "axes": {
+    "up": "+Y",
+    "face": "+Z",
+    "heel": "+X",
+    "toe": "-X",
+    "sole_y": 0
+  },
+  "loft_deg": 25.0,
+  "lie_deg": 60.85,
+  "length_m": 0.94,
+  "length_measurement": "Scaled to the project iron length, measured along the shaft from the sole plane to the tip of the grip.",
+  "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
+  "face_center_m": [
+    -0.01241812,
+    0.01844517,
+    0.00324465
+  ],
+  "face_normal": [
+    0.0,
+    0.42261873,
+    0.90630757
+  ],
+  "shaft_axis": [
+    0.48710553,
+    0.87333952,
+    -0.00250715
+  ],
+  "dimensions_m": [
+    0.52771,
+    0.82452,
+    0.02321
+  ],
+  "triangles": 2600,
+  "head_width_m": 0.095,
+  "mesh_count": 2,
+  "file_bytes": 64776,
+  "textures": [
+    {
+      "type": "base_color",
+      "dimensions_px": [
+        256,
+        512
+      ]
+    },
+    {
+      "type": "normal",
+      "dimensions_px": [
+        256,
+        512
+      ]
+    }
+  ],
+  "source": "https://app.spline.design/file/906ada1e-f1d8-474e-9099-3d592d071c38"
+}

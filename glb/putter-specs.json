@@ -1,0 +1,60 @@
+{
+  "club": "putter",
+  "model": "putter.glb",
+  "reference": "putter-reference.png",
+  "hand": "right",
+  "units": "meter",
+  "axes": {
+    "up": "+Y",
+    "face": "+Z",
+    "heel": "+X",
+    "toe": "-X",
+    "sole_y": 0
+  },
+  "loft_deg": 0.92,
+  "lie_deg": 69.93,
+  "length_m": 0.86,
+  "length_measurement": "Scaled to the project putter length, measured along the shaft from the sole plane to the tip of the grip.",
+  "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
+  "face_center_m": [
+    -0.00052581,
+    0.01280808,
+    0.01425361
+  ],
+  "face_normal": [
+    -0.0,
+    0.01605273,
+    0.99987115
+  ],
+  "shaft_axis": [
+    0.34308496,
+    0.93928215,
+    -0.00646239
+  ],
+  "dimensions_m": [
+    0.3746,
+    0.8101,
+    0.03814
+  ],
+  "triangles": 2500,
+  "head_width_m": 0.114,
+  "mesh_count": 2,
+  "file_bytes": 53568,
+  "textures": [
+    {
+      "type": "base_color",
+      "dimensions_px": [
+        256,
+        256
+      ]
+    },
+    {
+      "type": "normal",
+      "dimensions_px": [
+        256,
+        256
+      ]
+    }
+  ],
+  "source": "https://app.spline.design/file/906ada1e-f1d8-474e-9099-3d592d071c38"
+}

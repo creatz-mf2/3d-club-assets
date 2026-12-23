@@ -1,0 +1,60 @@
+{
+  "club": "wedge",
+  "model": "wedge.glb",
+  "reference": "wedge-reference.png",
+  "hand": "right",
+  "units": "meter",
+  "axes": {
+    "up": "+Y",
+    "face": "+Z",
+    "heel": "+X",
+    "toe": "-X",
+    "sole_y": 0
+  },
+  "loft_deg": 51.79,
+  "lie_deg": 63.93,
+  "length_m": 0.9,
+  "length_measurement": "Scaled to the project wedge length, measured along the shaft from the sole plane to the tip of the grip.",
+  "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
+  "face_center_m": [
+    -0.01470047,
+    0.01708426,
+    0.00444939
+  ],
+  "face_normal": [
+    -0.0,
+    0.7857247,
+    0.61857634
+  ],
+  "shaft_axis": [
+    0.43939344,
+    0.89824289,
+    -0.00964905
+  ],
+  "dimensions_m": [
+    0.4752,
+    0.81163,
+    0.04266
+  ],
+  "triangles": 2599,
+  "head_width_m": 0.093,
+  "mesh_count": 2,
+  "file_bytes": 62960,
+  "textures": [
+    {
+      "type": "base_color",
+      "dimensions_px": [
+        256,
+        512
+      ]
+    },
+    {
+      "type": "normal",
+      "dimensions_px": [
+        256,
+        512
+      ]
+    }
+  ],
+  "source": "https://app.spline.design/file/906ada1e-f1d8-474e-9099-3d592d071c38"
+}
