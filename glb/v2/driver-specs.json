@@ -1,0 +1,67 @@
+{
+  "club": "driver",
+  "model": "driver.glb",
+  "reference": "driver-reference.png",
+  "hand": "right",
+  "units": "meter",
+  "axes": {
+    "up": "+Y",
+    "face": "+Z",
+    "heel": "+X",
+    "toe": "-X",
+    "sole_y": 0
+  },
+  "loft_deg": 6.87,
+  "lie_deg": 58.92,
+  "length_m": 1.14,
+  "length_measurement": "Scaled to the project driver length, measured along the shaft from the sole plane to the tip of the grip.",
+  "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
+  "face_center_m": [
+    0.00358002,
+    0.033131,
+    0.04517753
+  ],
+  "face_normal": [
+    0.0,
+    0.11969996,
+    0.99281011
+  ],
+  "shaft_axis": [
+    0.51625366,
+    0.856407,
+    0.00701483
+  ],
+  "dimensions_m": [
+    0.6812,
+    0.98123,
+    0.10443
+  ],
+  "triangles": 3842,
+  "head_width_m": 0.12,
+  "mesh_count": 2,
+  "file_bytes": 462932,
+  "textures": [
+    {
+      "type": "base_color",
+      "dimensions_px": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "type": "normal",
+      "dimensions_px": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "type": "occlusion_roughness_metallic",
+      "dimensions_px": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "source": "https://app.spline.design/file/906ada1e-f1d8-474e-9099-3d592d071c38"
+}

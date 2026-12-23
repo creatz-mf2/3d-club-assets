@@ -1,0 +1,67 @@
+{
+  "club": "hybrid",
+  "model": "hybrid.glb",
+  "reference": "hybrid-reference.png",
+  "hand": "right",
+  "units": "meter",
+  "axes": {
+    "up": "+Y",
+    "face": "+Z",
+    "heel": "+X",
+    "toe": "-X",
+    "sole_y": 0
+  },
+  "loft_deg": 18.99,
+  "lie_deg": 59.91,
+  "length_m": 1.01,
+  "length_measurement": "Scaled to the project hybrid length, measured along the shaft from the sole plane to the tip of the grip.",
+  "angle_measurement": "Loft is the angle of the flat face normal above the ground. Lie is the angle between the fitted shaft axis and the ground.",
+  "face_center_m": [
+    -0.00815803,
+    0.01783559,
+    0.02473997
+  ],
+  "face_normal": [
+    -0.0,
+    0.32540724,
+    0.94557397
+  ],
+  "shaft_axis": [
+    0.50126738,
+    0.86527632,
+    -0.00528154
+  ],
+  "dimensions_m": [
+    0.58145,
+    0.87767,
+    0.05942
+  ],
+  "triangles": 3859,
+  "head_width_m": 0.099,
+  "mesh_count": 2,
+  "file_bytes": 514828,
+  "textures": [
+    {
+      "type": "base_color",
+      "dimensions_px": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "type": "normal",
+      "dimensions_px": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "type": "occlusion_roughness_metallic",
+      "dimensions_px": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "source": "https://app.spline.design/file/906ada1e-f1d8-474e-9099-3d592d071c38"
+}

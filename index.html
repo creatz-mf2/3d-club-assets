@@ -3,6 +3,7 @@
 html,body{margin:0;height:100%;background:#18191e;color:#e8e8ec;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
 #bar{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
 button{background:#26272e;color:#e8e8ec;border:1px solid #4a4b55;border-radius:4px;padding:8px 14px;font-size:14px;cursor:pointer}
+select{min-width:84px;background:#26272e;color:#e8e8ec;border:1px solid #4a4b55;border-radius:4px;padding:8px 10px;font-size:14px;cursor:pointer}
 button.on{background:#ffda00;color:#111;border-color:#ffda00}
 #info{position:fixed;left:12px;bottom:12px;font-size:13px;line-height:1.6;background:rgba(24,25,30,.8);padding:8px 12px;border-radius:4px;white-space:pre}
 #hint{position:fixed;right:12px;bottom:12px;font-size:12px;color:#9a9ba5}
@@ -10,7 +11,7 @@ canvas{display:block}
 </style>
 <script type="importmap">{ "imports": { "three": "./three/three.module.js", "three/addons/": "./three/addons/" } }</script>
 </head><body>
-<div id="bar"><span id="clubs"></span><span style="width:16px"></span><span id="views"></span><span style="width:16px"></span><button id="grid" class="on">바닥 격자</button><button id="axes">축 표시</button></div>
+<div id="bar"><select id="ver" title="에셋 버전"><option value="v1">v1</option><option value="v2">v2</option></select><span id="clubs"></span><span style="width:16px"></span><span id="views"></span><span style="width:16px"></span><button id="grid" class="on">바닥 격자</button><button id="axes">축 표시</button></div>
 <div id="info"></div><div id="hint">드래그: 회전 · 휠: 확대 · 오른쪽 드래그: 이동</div>
 <script type="module">
 import * as THREE from 'three';
@@ -27,23 +28,26 @@ const axes = new THREE.AxesHelper(0.15); axes.visible = false; s.add(axes);
 const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
 const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.495;
 const VIEWS = { '페이스': [[0, 0.06, 0.45], [0, 0.03, 0]], '위': [[0, 0.5, 0.001], [0, 0, -0.02]], '뒤': [[0, 0.1, -0.5], [0, 0.03, 0]], '토 쪽': [[-0.5, 0.08, 0], [0, 0.03, 0]], '전체': [[0.3, 0.5, 1.9], [0.3, 0.5, 0]] };
-let current = null, info = {};
+let current = null, info = {}, curType = 'driver';
+const VER_DIR = { v1: 'glb', v2: 'glb/v2' }; const ver = document.getElementById('ver');
 const setView = (name) => { const [p, t] = VIEWS[name]; cam.position.set(...p); ctl.target.set(...t); ctl.update(); for (const b of document.querySelectorAll('#views button')) b.classList.toggle('on', b.textContent === name); };
 async function show(type) {
   for (const b of document.querySelectorAll('#clubs button')) b.classList.toggle('on', b.dataset.t === type);
-  const res = await fetch(`glb/${type}.glb`, { cache: 'no-cache' }); const buf = await res.arrayBuffer();
+  curType = type; const dir = VER_DIR[ver.value]; history.replaceState(null, '', `?club=${type}&v=${ver.value}`);
+  const res = await fetch(`${dir}/${type}.glb`, { cache: 'no-cache' }); const buf = await res.arrayBuffer();
   const g = await new GLTFLoader().parseAsync(buf, '');
   if (current) s.remove(current); current = g.scene; s.add(current);
   let tris = 0, meshes = 0; current.traverse(o => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
   let e = current.children[0]?.userData ?? {};
-  if (e.loft_deg == null) { try { const sp = await (await fetch(`glb/${type}-specs.json`, { cache: 'no-cache' })).json(); const a = sp.axes; e = { ...sp, axes: a && typeof a === 'object' ? `${a.up} up, ${a.face} face direction, heel ${a.heel}` : a }; } catch {} } const box = new THREE.Box3().setFromObject(current); const size = box.getSize(new THREE.Vector3());
-  document.getElementById('info').textContent = `${type}.glb  ·  ${(buf.byteLength / 1024).toFixed(0)} KB  ·  메시 ${meshes}  ·  삼각형 ${Math.round(tris).toLocaleString()}\n손 방향 ${e.hand ?? '-'}  ·  로프트 ${e.loft_deg ?? '-'}°  ·  라이 ${e.lie_deg ?? '-'}°  ·  길이 ${e.length_m ?? '-'} m\n크기 ${size.x.toFixed(3)} × ${size.y.toFixed(3)} × ${size.z.toFixed(3)} m  ·  ${e.axes ?? ''}`;
+  if (e.loft_deg == null) { try { const sp = await (await fetch(`${dir}/${type}-specs.json`, { cache: 'no-cache' })).json(); const a = sp.axes; e = { ...sp, axes: a && typeof a === 'object' ? `${a.up} up, ${a.face} face direction, heel ${a.heel}` : a }; } catch {} } const box = new THREE.Box3().setFromObject(current); const size = box.getSize(new THREE.Vector3());
+  document.getElementById('info').textContent = `${ver.value} / ${type}.glb  ·  ${(buf.byteLength / 1024).toFixed(0)} KB  ·  메시 ${meshes}  ·  삼각형 ${Math.round(tris).toLocaleString()}\n손 방향 ${e.hand ?? '-'}  ·  로프트 ${e.loft_deg ?? '-'}°  ·  라이 ${e.lie_deg ?? '-'}°  ·  길이 ${e.length_m ?? '-'} m\n크기 ${size.x.toFixed(3)} × ${size.y.toFixed(3)} × ${size.z.toFixed(3)} m  ·  ${e.axes ?? ''}`;
 }
 const clubs = document.getElementById('clubs'); for (const t of TYPES) { const b = document.createElement('button'); b.textContent = t; b.dataset.t = t; b.onclick = () => show(t); clubs.appendChild(b); }
 const views = document.getElementById('views'); for (const v of Object.keys(VIEWS)) { const b = document.createElement('button'); b.textContent = v; b.onclick = () => setView(v); views.appendChild(b); }
 document.getElementById('grid').onclick = (ev) => { grid.visible = !grid.visible; ev.target.classList.toggle('on', grid.visible); };
 document.getElementById('axes').onclick = (ev) => { axes.visible = !axes.visible; ev.target.classList.toggle('on', axes.visible); };
 const fit = () => { r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', fit); fit();
-setView('페이스'); await show(new URLSearchParams(location.search).get('club') || 'driver');
+const q = new URLSearchParams(location.search); ver.value = VER_DIR[q.get('v')] ? q.get('v') : 'v2'; ver.onchange = () => show(curType);
+setView('페이스'); await show(TYPES.includes(q.get('club')) ? q.get('club') : 'driver');
 r.setAnimationLoop(() => { ctl.update(); r.render(s, cam); });
 </script></body></html>
